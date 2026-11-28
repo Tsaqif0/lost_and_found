@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>{{ nama_website }}</h1>
+    <p>Selamat datang di website {{ nama_website }} di {{ nama_kampus }}!</p>
+    <p>Barang yang hilang:</p>
+    <ul>
+      {% for i in barang%}
+      <li>{{ i.nama }} {{i.status}}</li>
+
+      {% if i.status == "Hilang" %}
+      <p>Barang ini masih dalam keadaan hilang.</p>
+
+      {% elif item.status == 'Ditemukan' %}
+      <p>Barang ini sudah ditemukan.</p>
+      {% else %}
+      <p>Status tidak diketahui.</p>
+      {% endif %} {% endfor %}
+    </ul>
+  </body>
+</html>
