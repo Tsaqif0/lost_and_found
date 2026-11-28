@@ -15,7 +15,7 @@
                     <li><a href="{% url 'home' %}">Home</a></li>
                     <li><a href="">About</a></li>
                     <li><a href="">Contact</a></li>
-                    <li><a href="">Tambah Laporan</a></li>
+                    <li><a href="{% url 'tambah_laporan' %}">Tambah Laporan</a></li>
                     {% comment %} Filter berdasarkan status {% endcomment %}
                     <li><a href="{% url 'home' %}?status=hilang">Barang Hilang</a></li>
                     <li>
