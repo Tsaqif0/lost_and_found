@@ -1,12 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
-    <h1>Sistem Informasi Barang Hilang Fasilkom</h1>
-    <p>Selamat datang di website Sistem Informasi Barang Hilang Fasilkom!</p>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Sistem Informasi Barang Hilang Fasilkom</title>
+    </head>
+    <body>
+        {% comment %} Header {% endcomment %}
+        <header>
+            <h1>Sistem Informasi Barang Hilang Fasilkom</h1>
+            {% comment %} Navigasi {% endcomment %}
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="">About</a></li>
+                    <li><a href="">Contact</a></li>
+                    <li><a href="">Tambah Laporan</a></li>
+                    {% comment %} Filter berdasarkan status {% endcomment %}
+                    <li><a href="{% url 'home' %}?status=hilang">Barang Hilang</a></li>
+                    <li>
+                        <a href="{% url 'home' %}?status=ditemukan">Barang Ditemukan</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            {% comment %} Konten utama {% endcomment %}
+            <article>
+                <p>Selamat datang di website Sistem Informasi Barang Hilang Fasilkom!</p>
+            </article>
+            {% comment %} Daftar barang hilang {% endcomment %}
+            <article>
+                {% for item in barang %}
+                    <div>
+                        <h3>{{ item.nama }}</h3>
+                        <p>{{ item.deskripsi }}</p>
+                        <p>{{ item.lokasi }}</p>
+                        <p>Status: {{ item.get_status_display }}</p>
+                        <a href="{% url 'edit_laporan' item.id %}">Edit</a>
+                    </div>
+                {% endfor %}
+            </article>
+        </main>
+
+        {% comment %} Footer {% endcomment %}
+        <footer>
+            <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>
+        </footer>
+    </body>
 </html>

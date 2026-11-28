@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Tambah Laporan</title>
+    </head>
+    <body>
+        {% comment %} Header {% endcomment %}
+        <header>
+            <h1>Tambah Laporan</h1>
+            {% comment %} Navigasi {% endcomment %}
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="">About</a></li>
+                    <li><a href="">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>     
+            {% comment %} Form untuk menambah laporan {% endcomment %}
+            <div>
+                <form method="post">
+                    {% comment %} Token CSRF untuk keamanan supaya 
+                        form bisa dikirim dengan aman {% endcomment %} 
+                    {% csrf_token %} 
+                    {% comment %} Input untuk nama barang {% endcomment %}
+                    <label for="nama">Nama Barang:</label>
+                    <input type="text" name="nama" required />
+                    {% comment %} Input untuk deskripsi barang {% endcomment %}
+                    <label for="deskripsi">Deskripsi:</label>
+                    <textarea id="deskripsi" name="deskripsi"></textarea>
+                    {% comment %} Input untuk lokasi barang {% endcomment %}
+                    <label for="lokasi">Lokasi:</label>
+                    <input type="text" name="lokasi" required />
+                    {% comment %} Input untuk status barang {% endcomment %}
+                    <label for="status">Status:</label>
+                    <select id="status" name="status">
+                        <option value="">-- Pilih Status --</option>
+                        <option value="hilang">Hilang</option>
+                        <option value="ditemukan">Ditemukan</option>
+                    </select>
+                    {% comment %} Tombol untuk mengirim form {% endcomment %}
+                    <button type="submit">Kirim</button>
+                </form>
+            </div>
+        </main>
+
+        {% comment %} Footer {% endcomment %}
+        <footer>
+            <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>
+        </footer>
+    </body>
+</html>
