@@ -4,9 +4,14 @@ Sistem informasi barang hilang Fasilkom
 
 ## Table of Contents
 
+- [Tech Stack](#techstack)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Contributing](#contributing)
+
+## Tech Stack
+
+- Django
 
 ## Installation
 
