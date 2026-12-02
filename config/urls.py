@@ -17,9 +17,21 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     # URL untuk aplikasi reports
     path("reports/", include("reports.urls")),
 ]
+
+# Tambahkan URL untuk file media saat dalam mode debug
+if settings.DEBUG:
+    # Tambahkan URL untuk file media
+    urlpatterns += static(
+        # Menentukan alamat akses gambar.
+        settings.MEDIA_URL,
+        # Menentukan lokasi file gambar.
+        document_root=settings.MEDIA_ROOT
+    )

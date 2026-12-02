@@ -21,22 +21,34 @@ Sistem informasi barang hilang Fasilkom
  git clone https://github.com/Xcricri/lost_and_found.git
 ```
 
-2. Buat venv:
+2. Masuk ke project:
+
+```bash
+ cd lost_and_found
+```
+
+3. Buat venv:
 
 ```bash
  python -m venv .venv
 ```
 
-3. Aktifkan venv di git bash:
+4. Aktifkan venv dengan command:
+
+```bash
+ .venv\scripts\activate
+```
+
+jika menggunakan git bash:
 
 ```bash
  source .venv/Scripts/activate
 ```
 
-jika menggunakan powershell:
+5. Install Django versi :
 
 ```bash
- .venv\scripts\activate
+ python -m pip install Django==5.2.19
 ```
 
 ## Usage

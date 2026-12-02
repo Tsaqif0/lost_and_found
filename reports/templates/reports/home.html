@@ -16,10 +16,10 @@
                     <li><a href="">About</a></li>
                     <li><a href="">Contact</a></li>
                     <li><a href="{% url 'tambah_laporan' %}">Tambah Laporan</a></li>
-                    {% comment %} Filter berdasarkan status {% endcomment %}
-                    <li><a href="{% url 'home' %}?status=hilang">Barang Hilang</a></li>
+                    {% comment %} Filter berdasarkan jenis laporan {% endcomment %}
+                    <li><a href="{% url 'home' %}?jenis_laporan=hilang">Barang Hilang</a></li>
                     <li>
-                        <a href="{% url 'home' %}?status=ditemukan">Barang Ditemukan</a>
+                        <a href="{% url 'home' %}?jenis_laporan=ditemukan">Barang Ditemukan</a>
                     </li>
                 </ul>
             </nav>
@@ -37,7 +37,13 @@
                         <h3>{{ item.nama }}</h3>
                         <p>{{ item.deskripsi }}</p>
                         <p>{{ item.lokasi }}</p>
-                        <p>Status: {{ item.get_status_display }}</p>
+                        <p>Kategori: {{ item.get_kategori_display }}</p>
+                        <p>Jenis Laporan: {{ item.get_jenis_laporan_display }}</p>
+
+                        {% if item.gambar %}
+                            <img src="{{ item.gambar.url }}" alt="{{ item.nama }}">
+                        {% endif %}
+
                         <a href="{% url 'edit_laporan' item.id %}">Edit</a>
                     </div>
                 {% endfor %}
