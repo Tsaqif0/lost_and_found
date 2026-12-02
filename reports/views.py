@@ -6,11 +6,12 @@ from .models import Barang
 
 # View untuk menampilkan halaman utama
 def home(request):
-    status = request.GET.get("status")
+    # Mengambil jenis laporan dari query parameter
+    jenis_laporan = request.GET.get("jenis_laporan")
 
-    if status:
+    if jenis_laporan:
         # Mengambil data barang berdasarkan status
-        barang = Barang.objects.filter(status=status)
+        barang = Barang.objects.filter(jenis_laporan=jenis_laporan)
     else:
         # Mengambil semua data barang
         barang = Barang.objects.all()
@@ -33,12 +34,21 @@ def tambahlaporan(request):
         deskripsi = request.POST.get("deskripsi")
         # Mengambil lokasi barang
         lokasi = request.POST.get("lokasi")
-        # Mengambil status barang
-        status = request.POST.get("status")
+        # Mengambil jenis laporan barang
+        jenis_laporan = request.POST.get("jenis_laporan")
+        # Mengambil kategori barang
+        kategori = request.POST.get("kategori")
+        # Mengambil gambar barang
+        gambar = request.FILES.get("gambar")
 
         # Membuat data barang baru lalu menyimpannya
         Barang.objects.create(
-            nama=nama, deskripsi=deskripsi, lokasi=lokasi, status=status
+            nama=nama, 
+            deskripsi=deskripsi,
+            lokasi=lokasi, 
+            jenis_laporan=jenis_laporan,
+            kategori=kategori,
+            gambar=gambar
         )
 
         # Mengarahkan ke halaman utama
@@ -62,14 +72,24 @@ def editlaporan(request, id):
         deskripsi = request.POST.get("deskripsi")
         # Mengambil lokasi barang
         lokasi = request.POST.get("lokasi")
-        # Mengambil status barang
-        status = request.POST.get("status")
+        # Mengambil jenis laporan barang
+        jenis_laporan = request.POST.get("jenis_laporan")
+        # Mengambil kategori barang
+        kategori = request.POST.get("kategori")
+        # Mengambil gambar barang
+        gambar = request.FILES.get("gambar")
 
         # Memperbarui data barang
         barang.nama = nama
         barang.deskripsi = deskripsi
         barang.lokasi = lokasi
-        barang.status = status
+        barang.jenis_laporan = jenis_laporan
+        barang.kategori = kategori
+
+        # Jika user memakai gambar baru ganti gambar lama, jika tidak maka tetap pakai gambar lama
+        if gambar:
+            barang.gambar = gambar
+            
         barang.save()
 
         # Mengarahkan ke halaman utama
