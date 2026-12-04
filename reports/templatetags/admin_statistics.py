@@ -34,10 +34,16 @@ def get_admin_statistics(context):
         jenis_laporan="ditemukan"
     ).count()
 
+    # Menghitung barang yang sudah dikembalikan
+    total_dikembalikan = Barang.objects.filter(
+        jenis_laporan="ditemukan",
+        sudah_dikembalikan=True
+    ).count()
+
     # Mengirim hasil perhitungan ke template HTML
     return {
         "total_laporan": total_laporan,
         "total_hilang": total_hilang,
         "total_ditemukan": total_ditemukan,
-        "total_dikembalikan": None,
+        "total_dikembalikan": total_dikembalikan,
     }
